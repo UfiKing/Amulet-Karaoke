@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Client</title>
+</head>
+<body>
+    <h1>Prijavi pesem</h1>
+
+    <form method="post">
+        <label>
+            Song Name
+            <input type="text" name="songName" required>
+        </label>
+        <br><br>
+        <label>
+            Song Link
+            <input type="text" name="songLink" required>
+        </label>
+        <br><br>
+        <label>
+            Singer Name
+            <input type="text" name="name" required>
+        </label>
+        <br><br>
+        <label>
+            Submit
+            <input type="submit" value="submit" required>
+        </label>
+    </form>
+
+
+
+</body>
+</html>

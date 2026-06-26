@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Karaoke - prikaz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+     <script src="https://unpkg.com/htmx.org@1.9.10/dist/htmx.min.js"></script>
+</head>
+<body>
+
+    <div id="list-container"
+         hx-get="/api/list"
+         hx-trigger="every 30s"
+         hx-swap="innerHTML"
+         hx-indicator="#list-container .loading">
+
+        <!-- Initial fallback/preview -->
+        <ul>
+            {% for item in items %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <h1>Vse pesmi</h1>
+
+    <div class="entry">
+        <div class="entry-attribute">Ime pesmi: Slivia</div>
+        <div class="entry-attribute">Izvajalec: Magnifico</div>
+        <div class="entry-attribute">Ime: Ufi</div>
+    </div>
+
+    <table>
+        <tr>
+            <td>Ime pesmi: Silvia</td>
+            <td>Izvajalec: Magnifico</td>
+            <td>Ime: Ufi</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>11</td>
+            <td>12</td>
+        </tr>
+        <tr>
+            <td>20</td>
+            <td>21</td>
+            <td>22</td>
+        </tr>
+    </table>
+</body>
+</html>
