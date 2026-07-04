@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/htmx.org@1.9.10/dist/htmx.min.js"></script>
+</head>
+<body>
+    <h1>Admin Panel</h1>
+
+
+    <div id="list-container"
+         hx-get="/api/adminList"
+         hx-trigger="every 30s, click[event.target.matches('button')] from:#list-container"
+         hx-swap="innerHTML"
+         hx-indicator="#list-container .loading">
+
+        <!-- Initial fallback/preview -->
+        <ol>
+            {% for item in items %}
+            <li>
+                <div>
+                    {{ item }}
+                    <button hx-delete="/api/delete/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Delete</button>
+                    <button hx-delete="/api/done/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Done</button>
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</body>

@@ -15,11 +15,11 @@
          hx-indicator="#list-container .loading">
 
         <!-- Initial fallback/preview -->
-        <ul>
+        <ol>
             {% for item in items %}
                 <li>{{ item }}</li>
             {% endfor %}
-        </ul>
+        </ol>
     </div>
 
     <h1>Vse pesmi</h1>

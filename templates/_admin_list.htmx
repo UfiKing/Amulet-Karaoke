@@ -1,0 +1,11 @@
+<ol>
+    {% for item in items %}
+    <li>
+        <div>
+            {{ item }}
+            <button hx-delete="/api/delete/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Delete</button>
+            <button hx-delete="/api/done/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Done</button>
+        </div>
+    </li>
+    {% endfor %}
+</ol>
