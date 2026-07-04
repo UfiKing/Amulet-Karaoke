@@ -32,16 +32,18 @@ def done(id):
 
 @app.route('/')
 def main():  # put application's code here
-    return redirect(url_for("home"))
+    return redirect(url_for("prikaz"))
 
 @app.route("/home")
 def home():
     return render_template("index.htmx")
 
+@app.route("/show")
 @app.route("/prikaz")
 def prikaz():
     return render_template("prikaz.htmx", items=handler.getSongs())
 
+@app.route("/submit", methods=["GET", "POST"])
 @app.route("/prijavi", methods=["GET", "POST"])
 def prijavi():
     if request.method == "POST":
@@ -52,11 +54,16 @@ def prijavi():
         type = request.form["type"]
         link = request.form["link"]
         handler.addToQueue(Song(naslov, izvajalec, vzdevek, type, link))
+        return redirect(url_for("success"))
     return render_template("submit.htmx")
 
 @app.route("/admin")
 def admin():
     return render_template("admin.htmx", items=handler.getAllSongs())
+
+@app.route("/success")
+def success():
+    return render_template("success.htmx")
 
 if __name__ == '__main__':
     app.run(debug=True)

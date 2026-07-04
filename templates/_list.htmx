@@ -1,5 +1,5 @@
 <ol>
     {% for item in items %}
-        <li>{{ item }}</li>
+        <li>Vzdevek: {{ item.vzdevek }}; Naslov: {{ item.naslov }}; Izvajalec: {{ item.izvajalec }}; Tip: {{ item.type }}</li>
     {% endfor %}
 </ol>

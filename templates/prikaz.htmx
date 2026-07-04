@@ -8,6 +8,8 @@
 </head>
 <body>
 
+    <h1>Prihajajoče pesmi</h1>
+
     <div id="list-container"
          hx-get="/api/list"
          hx-trigger="every 30s"
@@ -17,35 +19,12 @@
         <!-- Initial fallback/preview -->
         <ol>
             {% for item in items %}
-                <li>{{ item }}</li>
+                <li>Vzdevek: {{ item.vzdevek }}; Naslov: {{ item.naslov }}; Izvajalec: {{ item.izvajalec }}; Tip: {{ item.type }}</li>
             {% endfor %}
         </ol>
     </div>
 
-    <h1>Vse pesmi</h1>
+    <a href="/submit"><button>Prijavi svojo pesem</button></a>
 
-    <div class="entry">
-        <div class="entry-attribute">Ime pesmi: Slivia</div>
-        <div class="entry-attribute">Izvajalec: Magnifico</div>
-        <div class="entry-attribute">Ime: Ufi</div>
-    </div>
-
-    <table>
-        <tr>
-            <td>Ime pesmi: Silvia</td>
-            <td>Izvajalec: Magnifico</td>
-            <td>Ime: Ufi</td>
-        </tr>
-        <tr>
-            <td>10</td>
-            <td>11</td>
-            <td>12</td>
-        </tr>
-        <tr>
-            <td>20</td>
-            <td>21</td>
-            <td>22</td>
-        </tr>
-    </table>
 </body>
 </html>

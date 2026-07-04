@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/htmx.org@1.9.10/dist/htmx.min.js"></script>
+</head>
+<body>
+    <h1>Uspeh!</h1>
+    <p>Uspešno ste prijavili pesem</p>
+
+    <a href="/show"><button>Pojdi na prikaz vseh pesmi</button></a>
+    <a href="/submit"><button>Prijavi se eno pesem</button></a>
+</body>
+</html>
