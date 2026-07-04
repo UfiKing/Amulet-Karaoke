@@ -1,6 +1,9 @@
 from flask import Flask, render_template, redirect, url_for, request, Response
-from databaseHandler import DatabaseHandler
+from databaseHandler import DatabaseHandler, Song
+import logging
 
+logger = logging.getLogger(__name__)
+logging.basicConfig(filename="app.log", level=logging.DEBUG, format="%(asctime)s %(name)s %(levelname)s: %(message)s")
 handler = DatabaseHandler("database.db")
 app = Flask(__name__)
 
@@ -43,10 +46,12 @@ def prikaz():
 def prijavi():
     if request.method == "POST":
         print(request.values)
-        songName = request.values["songName"]
-        songLink = request.values["songLink"]
-        name = request.values["name"]
-        handler.addToQueue(songName, songLink, name)
+        naslov = request.form["naslov"]
+        izvajalec = request.form["izvajalec"]
+        vzdevek = request.form["vzdevek"]
+        type = request.form["type"]
+        link = request.form["link"]
+        handler.addToQueue(Song(naslov, izvajalec, vzdevek, type, link))
     return render_template("submit.htmx")
 
 @app.route("/admin")

@@ -12,18 +12,32 @@
 
     <form method="post">
         <label>
-            Song Name
-            <input type="text" name="songName" required>
+            Naslov Pesmi
+            <input type="text" name="naslov" required>
         </label>
         <br><br>
         <label>
-            Song Link
-            <input type="text" name="songLink" required>
+            Izvajalec
+            <input type="text" name="izvajalec" required>
         </label>
         <br><br>
         <label>
-            Singer Name
-            <input type="text" name="name" required>
+            Ime/Vzdevek
+            <input type="text" name="vzdevek" required>
+        </label>
+        <br><br>
+        <label>
+            Pojem(o)
+            <select name="type" required>
+                <option value="Open Call">Open Call</option>
+                <option value="Skupinsko">Skupinsko</option>
+                <option value="Solo">Solo</option>
+            </select>
+        </label>
+        <br><br>
+        <label>
+            Povezava do youtube Videa
+            <input type="text" name="link" required>
         </label>
         <br><br>
         <label>
