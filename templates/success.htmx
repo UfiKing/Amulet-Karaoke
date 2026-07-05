@@ -12,6 +12,5 @@
     <p>Uspešno ste prijavili pesem</p>
 
     <a href="/show"><button>Pojdi na prikaz vseh pesmi</button></a>
-    <a href="/submit"><button>Prijavi se eno pesem</button></a>
 </body>
 </html>

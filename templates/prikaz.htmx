@@ -19,7 +19,7 @@
         <!-- Initial fallback/preview -->
         <ol>
             {% for item in items %}
-                <li>Vzdevek: {{ item.vzdevek }}; Naslov: {{ item.naslov }}; Izvajalec: {{ item.izvajalec }}; Tip: {{ item.type }}</li>
+                <li>Vzdevek: {{ item.vzdevek }}; Naslov: {{ item.naslov }}; Izvajalec: {{ item.izvajalec }}; Tip: {{ item.vrstaPesmi}}</li>
             {% endfor %}
         </ol>
     </div>

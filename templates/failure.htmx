@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ojoj</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://unpkg.com/htmx.org@1.9.10/dist/htmx.min.js"></script>
+</head>
+<body>
+    <h1>Prosim počakaj malo, preden prijaviš še eno pesem.</h1>
+    <a href="{{ url_for('prikaz') }}"><button>Nazaj na glavno stran</button></a>
+</body>
+</html>
+

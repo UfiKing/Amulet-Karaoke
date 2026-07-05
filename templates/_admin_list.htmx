@@ -1,11 +1,15 @@
-<ol>
+<form class="sortable-list"
+              hx-post="/api/updateOrder"
+              hx-trigger="end"
+              hx-swap="none">
+
     {% for item in items %}
-    <li>
-        <div>
-            {{ item }}
-            <button hx-delete="/api/delete/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Delete</button>
-            <button hx-delete="/api/done/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Done</button>
-        </div>
-    </li>
+    <div class="song">
+        <input type="hidden" name="song-id" value="{{ item.id }}">
+        {{ item.naslov }} | {{ item.izvajalec }} | {{ item.vzdevek }} | {{ item.vrstaPesmi }} | <a href="{{ item.link }}" >{{ item.link }}</a> | {{ item.length }}
+        <button hx-delete="/api/delete/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Delete</button>
+        <button hx-delete="/api/done/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Done</button>
+        <span class="handle" style="float: right; cursor: grab;">☰</span>
+    </div>
     {% endfor %}
-</ol>
+</form>

@@ -6,6 +6,44 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="https://unpkg.com/htmx.org@1.9.10/dist/htmx.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+    <script>
+    // Initialize the global flag to false
+    window.isDragging = false;
+
+    // We extract the setup into its own function for clarity
+    function initSortables() {
+        // Search the whole page for sortable lists
+        var sortables = document.querySelectorAll(".sortable-list");
+
+        for (var i = 0; i < sortables.length; i++) {
+            var listElement = sortables[i];
+
+            // CRITICAL: Only initialize if this specific element hasn't been initialized yet.
+            // When HTMX brings in a new form, listElement.sortable initialized will be undefined.
+            if (!listElement.sortableInstance) {
+
+                listElement.sortableInstance = new Sortable(listElement, {
+                    animation: 150,
+
+                    onStart: function (evt) {
+                        window.isDragging = true; // Pause HTMX polling
+                    },
+
+                    onEnd: function (evt) {
+                        window.isDragging = false; // Resume HTMX polling
+                    }
+                });
+            }
+        }
+    }
+
+    // htmx.onLoad fires on the initial page load AND every time a DOM swap happens
+    htmx.onLoad(function(content) {
+        initSortables();
+    });
+</script>
 </head>
 <body>
     <h1>Admin Panel</h1>
@@ -13,21 +51,24 @@
 
     <div id="list-container"
          hx-get="/api/adminList"
-         hx-trigger="every 30s, click[event.target.matches('button')] from:#list-container"
+         hx-trigger="every 30s [!window.isDragging], click[event.target.matches('button')] from:.sortable-list, RefreshQueue from: body"
          hx-swap="innerHTML"
          hx-indicator="#list-container .loading">
+        <form class="sortable-list"
+              hx-post="/api/updateOrder"
+              hx-trigger="end"
+              hx-swap="none">
 
-        <!-- Initial fallback/preview -->
-        <ol>
             {% for item in items %}
-            <li>
-                <div>
-                    {{ item }}
+                <div class="song">
+                    <input type="hidden" name="song-id" value="{{ item.id }}">
+                    {{ item.naslov }} | {{ item.izvajalec }} | {{ item.vzdevek }} | {{ item.vrstaPesmi }} | <a href="{{ item.link }}" >{{ item.link }}</a> | {{ item.length }}
                     <button hx-delete="/api/delete/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Delete</button>
                     <button hx-delete="/api/done/{{ item.id }}" hx-target="#list-container" hx-swap="innerHTML">Done</button>
+                    <span class="handle" style="float: right; cursor: grab;">☰</span>
                 </div>
-            </li>
             {% endfor %}
-        </ol>
+        </form>
+
     </div>
 </body>
