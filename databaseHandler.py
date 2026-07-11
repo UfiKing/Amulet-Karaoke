@@ -77,7 +77,8 @@ class DatabaseHandler:
         connection.close()
 
     #def addToQueue(self, naslov: str, izvajalec: str, vzdevek: str, type: str, link: str, length: int):
-    def addToQueue(self, song: Song):
+    def addToQueue(self, naslov: str, izvajalec: str, vzdevek: str, type: str, link: str):
+        song = Song(naslov, izvajalec, vzdevek, type, link)
         connection = sqlite3.connect(self.databaseName)
         cursor = connection.cursor()
         values = (song.naslov, song.izvajalec, song.vzdevek, song.vrstaPesmi, song.link, song.length)
@@ -116,8 +117,8 @@ class DatabaseHandler:
         connection = sqlite3.connect(self.databaseName)
         cursor = connection.cursor()
         cursor.execute(f"""
-        INSERT INTO {self.doneTableName}
-            SELECT * FROM {self.queueTableName} WHERE id = {songId}
+        INSERT INTO {self.doneTableName} (naslov,izvajalec,vzdevek,type,link,length)
+            SELECT naslov,izvajalec,vzdevek,type,link,length FROM {self.queueTableName} WHERE id = {songId}
         """)
         cursor.execute(f"DELETE FROM {self.queueTableName} WHERE id = {songId}")
         self.refreshQueueConnectionless(cursor)
@@ -142,7 +143,6 @@ class DatabaseHandler:
         return {song.id: song for song in self.getAllSongs()}
 
     def swapSongs(self, newIDs: list):
-        print(newIDs)
         allSongs = self.getAllSongsDict()
         swappedSongs = list()
         currentIDs = self.getAllSongs() # contains tuples, first element is the old ID, second is the new ID
@@ -150,12 +150,10 @@ class DatabaseHandler:
         for i in range(len(newIDs)):
             if int(newIDs[i]) != currentIDs[i].id:
                 swappedSongs.append((currentIDs[i].id, int(newIDs[i])))
-        print(swappedSongs)
         connection = sqlite3.connect(self.databaseName)
         cursor = connection.cursor()
 
         for song in swappedSongs:
-            print(f"calculating for {song}")
             values = (
                 allSongs[song[1]].naslov,
                 allSongs[song[1]].izvajalec,
@@ -174,8 +172,6 @@ class DatabaseHandler:
             length = ? 
             WHERE id = ?""", values)
             connection.commit()
-            for value in values:
-                print(value, type(value))
 
         connection.close()
         self.refreshQueue()

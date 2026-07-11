@@ -1,7 +1,9 @@
 from flask import Flask, render_template, redirect, url_for, request, Response, make_response
 from databaseHandler import DatabaseHandler, Song
 import logging
-from datetime import datetime
+import asyncio
+from formHandlers import SongForm
+import os
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(filename="app.log", level=logging.DEBUG, format="%(asctime)s %(name)s %(levelname)s: %(message)s")
@@ -12,7 +14,7 @@ def getSongs():
     return handler.getSongs()
 
 @app.route("/api/updateOrder", methods=["POST"])
-def updateOrder():
+async def updateOrder():
     newIDs = request.form.getlist("song-id")
     handler.swapSongs(newIDs)
     response = make_response("",204)
@@ -43,9 +45,12 @@ def done(id):
 def main():  # put application's code here
     return redirect(url_for("prikaz"))
 
-@app.route("/home")
+@app.route("/home", methods=["GET", "POST"])
 def home():
-    return render_template("index.htmx")
+    form = SongForm()
+    if form.validate_on_submit():
+        print(form.data)
+    return render_template("index.htmx", form=form)
 
 @app.route("/show")
 @app.route("/prikaz")
@@ -54,24 +59,26 @@ def prikaz():
 
 @app.route("/submit", methods=["GET", "POST"])
 @app.route("/prijavi", methods=["GET", "POST"])
-def prijavi():
-    if request.method == "POST":
+async def prijavi():
+    form = SongForm()
+    if form.validate_on_submit():
+        print("a")
         if request.cookies.get("pelin") == "true":
             return redirect(url_for("failure"))
+        print(form.data)
+        naslov = form.data["naslov"]
+        izvajalec = form.data["izvajalec"]
+        vzdevek = form.data["vzdevek"]
+        vrstaPesmi = form.data["vrstaPesmi"]
+        link = form.data["link"]
 
-        naslov = request.form["naslov"]
-        izvajalec = request.form["izvajalec"]
-        vzdevek = request.form["vzdevek"]
-        type = request.form["type"]
-        link = request.form["link"]
-
-        handler.addToQueue(Song(naslov, izvajalec, vzdevek, type, link))
+        handler.addToQueue(naslov, izvajalec, vzdevek, vrstaPesmi, link)
         response = Response()
         response.status_code = 302
         response.location = "/success"
         response.set_cookie("pelin", "true", max_age=60)
         return response
-    return render_template("submit.htmx")
+    return render_template("submit.htmx", form=form)
 
 @app.route("/admin")
 def admin():
@@ -86,5 +93,7 @@ def failure():
     return render_template("failure.htmx")
 
 
+
 if __name__ == '__main__':
+    app.config["SECRET_KEY"] = os.urandom(32)
     app.run(debug=True)

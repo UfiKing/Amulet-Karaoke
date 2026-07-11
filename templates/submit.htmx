@@ -11,39 +11,13 @@
     <h1>Prijavi pesem</h1>
 
     <form method="post">
-        <label>
-            Naslov Pesmi
-            <input type="text" name="naslov" required>
-        </label>
-        <br><br>
-        <label>
-            Izvajalec
-            <input type="text" name="izvajalec" required>
-        </label>
-        <br><br>
-        <label>
-            Ime/Vzdevek
-            <input type="text" name="vzdevek" required>
-        </label>
-        <br><br>
-        <label>
-            Pojem(o)
-            <select name="type" required>
-                <option value="Open Call">Open Call</option>
-                <option value="Skupinsko">Skupinsko</option>
-                <option value="Solo">Solo</option>
-            </select>
-        </label>
-        <br><br>
-        <label>
-            Povezava do youtube Videa
-            <input type="text" name="link" required>
-        </label>
-        <br><br>
-        <label>
-            Submit
-            <input type="submit" value="submit" required>
-        </label>
+        {{ form.csrf_token }}
+        <p>{{ form.naslov.label }} {{ form.naslov }}</p>
+        <p>{{ form.izvajalec.label }} {{ form.izvajalec }}</p>
+        <p>{{ form.vzdevek.label }} {{ form.vzdevek }}</p>
+        <p>{{ form.vrstaPesmi.label }} {{ form.vrstaPesmi }} </p>
+        <p>{{ form.link.label }} {{ form.link }}</p>
+        <p>{{ form.submit }}</p>
     </form>
 
 

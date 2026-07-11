@@ -9,5 +9,14 @@
 <h1>aa</h1>
 <p>hihihiha</p>
 <p>pelin</p>
+<form method="post">
+    {{ form.csrf_token }}
+    <p>{{ form.naslov.label }} {{ form.naslov }}</p>
+    <p>{{ form.izvajalec.label }} {{ form.izvajalec }}</p>
+    <p>{{ form.vzdevek.label }} {{ form.vzdevek }}</p>
+    <p>{{ form.vrstaPesmi.label }} {{ form.vrstaPesmi }} </p>
+    <p>{{ form.link.label }} {{ form.link }}</p>
+    <input type="submit" value="Submit">
+</form>
 </body>
 </html>
